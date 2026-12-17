@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calamé — Calm, Hydrate, Restore Your Skin Barrier</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- QRCode.js CDN for real scannable QR codes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#4A1C2A',
+              light: '#6B2D40',
+              dark: '#33121C',
+            },
+            blush: {
+              DEFAULT: '#F7E9E6',
+              deep: '#EED6D1',
+              soft: '#FBF3F1',
+            },
+            cream: '#FDF9F7',
+            sand: '#E8DBD6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF9F7;
+      color: #4A1C2A;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom scrollbar for subtle luxury look */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDF9F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #EED6D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4A1C2A;
+    }
+    /* QR Code container styling */
+    .qr-box canvas, .qr-box img {
+      margin: 0 auto;
+      border-radius: 0.75rem;
+    }
+    /* Smooth fade-in for tabs */
+    .fade-in {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-cream">
+
+  <!-- Announcement Bar -->
+  <div class="bg-burgundy text-cream text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
+    <span>❄️ <strong>Launch Offer:</strong> Free Shipping across Egypt on The Winter Glow Box &bull; Delivery in 2–4 business days</span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-blush-deep/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-burgundy text-cream flex items-center justify-center font-serif text-xl font-semibold tracking-wider transition-transform group-hover:scale-105">
+          C
+        </div>
+        <span class="font-serif text-3xl font-semibold tracking-tight text-burgundy">Calamé</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-burgundy/80">
+        <a href="#products" class="hover:text-burgundy transition-colors">Shop</a>
+        <a href="#ingredients" class="hover:text-burgundy transition-colors">Ingredients</a>
+        <a href="#routine" class="hover:text-burgundy transition-colors">How to Use</a>
+        <a href="#reviews" class="hover:text-burgundy transition-colors">Reviews</a>
+        <a href="#qr-hub" class="hover:text-burgundy transition-colors">QR Hub</a>
+      </nav>
+
+      <!-- Cart Button & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" class="relative flex items-center gap-2 px-4 py-2 rounded-full bg-blush hover:bg-blush-deep text-burgundy text-sm font-medium transition-colors" aria-label="Open shopping cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-burgundy text-cream text-[11px] font-semibold">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-blush text-burgundy" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-blush-deep/60 px-6 py-4 space-y-3 text-sm font-medium text-burgundy/90">
+      <a href="#products" class="block py-1.5 mobile-nav-link">Shop</a>
+      <a href="#ingredients" class="block py-1.5 mobile-nav-link">Ingredients</a>
+      <a href="#routine" class="block py-1.5 mobile-nav-link">How to Use</a>
+      <a href="#reviews" class="block py-1.5 mobile-nav-link">Reviews</a>
+      <a href="#qr-hub" class="block py-1.5 mobile-nav-link">QR Codes</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-blush via-blush-soft to-cream py-16 sm:py-24 lg:py-28">
+      <!-- Decorative soft circles -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blush-deep/50 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-white/70 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Hero Copy -->
+        <div class="text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-deep text-xs font-medium tracking-widest uppercase text-burgundy">
+            <span>New Launch</span>
+            <span class="w-1 h-1 rounded-full bg-burgundy"></span>
+            <span>Skincare Egypt</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.08] text-burgundy tracking-tight">
+            Calm, Hydrate, Restore Your Skin Barrier.
+          </h1>
+
+          <p class="text-base sm:text-lg text-burgundy/75 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Meet <strong class="font-medium text-burgundy">Barrier &amp; Calm Cream</strong> — crafted with Panthenol, Cica Extract, and Ceramides to soothe redness and deliver weightless, lasting hydration.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-sm font-medium tracking-wide transition-all shadow-lg shadow-burgundy/15 hover:shadow-xl hover:-translate-y-0.5 text-center">
+              Shop Now
+            </a>
+            <a href="#ingredients" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/80 hover:bg-white border border-blush-deep text-burgundy text-sm font-medium tracking-wide transition-all text-center">
+              Explore Ingredients
+            </a>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-burgundy/70">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Sensitive Skin Safe
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Lightweight &amp; Non-Greasy
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Fragrance-Free
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="relative flex justify-center">
+          <div class="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-gradient-to-br from-white via-blush to-blush-deep p-8 sm:p-10 shadow-2xl shadow-burgundy/10 border border-white flex flex-col items-center justify-between overflow-hidden">
+            <!-- Top Badge -->
+            <div class="w-full flex items-center justify-between text-xs uppercase tracking-widest text-burgundy/70">
+              <span>50ml / 1.7 fl oz</span>
+              <span class="px-3 py-1 rounded-full bg-white/80 text-burgundy font-medium">Bestseller</span>
+            </div>
+
+            <!-- Minimalist Product Bottle Illustration (SVG) -->
+            <div class="relative my-auto flex flex-col items-center">
+              <!-- Soft shadow under bottle -->
+              <div class="w-36 h-6 bg-burgundy/10 rounded-full blur-md translate-y-4"></div>
+              <svg viewBox="0 0 220 340" class="w-48 sm:w-56 h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calamé Barrier and Calm Cream bottle">
+                <!-- Cap -->
+                <rect x="64" y="18" width="92" height="72" rx="14" fill="#F2D7D5" stroke="#E5C1BD" stroke-width="2"/>
+                <rect x="74" y="24" width="16" height="60" rx="6" fill="#FFFFFF" fill-opacity="0.35"/>
+                <!-- Pump collar -->
+                <rect x="58" y="88" width="104" height="14" rx="5" fill="#EBD0CC"/>
+                <!-- Frosted Glass Body -->
+                <rect x="48" y="102" width="124" height="218" rx="20" fill="#FDF9F7" stroke="#E8D8D4" stroke-width="2"/>
+                <!-- Cream Fill Inside -->
+                <rect x="56" y="128" width="108" height="174" rx="14" fill="#FFFFFF" fill-opacity="0.9"/>
+                <!-- Glass Highlight -->
+                <rect x="62" y="114" width="18" height="192" rx="9" fill="#FFFFFF" fill-opacity="0.55"/>
+                <!-- Brand Label -->
+                <text x="110" y="196" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="600" fill="#4A1C2A">Calamé</text>
+                <text x="110" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="1.6" fill="#6B2D40">BARRIER &amp; CALM</text>
+                <text x="110" y="232" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" letter-spacing="1.6" fill="#6B2D40">CREAM</text>
+                <line x1="88" y1="244" x2="132" y2="244" stroke="#EED6D1" stroke-width="1.5"/>
+                <text x="110" y="260" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="1" fill="#4A1C2A" opacity="0.7">50 ML • 1.7 FL OZ</text>
+              </svg>
+            </div>
+
+            <!-- Bottom Caption -->
+            <div class="w-full text-center">
+              <p class="font-serif italic text-xl text-burgundy">“A fresh glass of water for your skin.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCTS SECTION -->
+    <section id="products" class="py-20 sm:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-burgundy/60 font-medium">The Collection</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-burgundy">Curated for Calm Skin</h2>
+          <p class="text-sm sm:text-base text-burgundy/70 font-light">
+            Start with our full-size favorite, try the pocket-sized mini, or grab the limited-edition Winter Glow Box.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Product 1: Full Size -->
+          <article class="group bg-white rounded-3xl border border-blush-deep/70 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-burgundy/5 transition-all duration-300 flex flex-col">
+            <div class="relative bg-blush/60 p-8 flex items-center justify-center h-64">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-burgundy text-cream text-[11px] font-medium tracking-wide">Launch Price</span>
+              <svg viewBox="0 0 180 260" class="h-48 w-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <rect x="52" y="16" width="76" height="56" rx="12" fill="#F2D7D5" stroke="#E5C1BD" stroke-width="1.5"/>
+                <rect x="46" y="70" width="88" height="12" rx="4" fill="#EBD0CC"/>
+                <rect x="38" y="82" width="104" height="162" rx="16" fill="#FDF9F7" stroke="#E8D8D4" stroke-width="1.5"/>
+                <rect x="45" y="102" width="90" height="130" rx="12" fill="#FFFFFF"/>
+                <text x="90" y="156" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="24" font-weight="600" fill="#4A1C2A">Calamé</text>
+                <text x="90" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#6B2D40">BARRIER &amp; CALM</text>
+                <text x="90" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#6B2D40">50ML</text>
+              </svg>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-serif text-2xl font-semibold text-burgundy leading-snug">Barrier &amp; Calm Cream</h3>
+              </div>
+              <p class="text-xs uppercase tracking-wider text-burgundy/60 mb-3">Full Size &bull; 50ml</p>
+              <p class="text-sm text-burgundy/75 font-light leading-relaxed mb-6 flex-1">
+                Our flagship soothing moisturizer powered by Panthenol, Cica, and Ceramides for all-day hydration without heaviness.
+              </p>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-blush">
+                <div>
+                  <span class="text-lg font-semibold text-burgundy">395 EGP</span>
+                  <span class="text-xs text-burgundy/45 line-through ml-1.5">520 EGP</span>
+                </div>
+                <button
+                  onclick="addToCart('full-size', 'Barrier & Calm Cream (50ml)', 395, 'Full Size')"
+                  class="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-xs font-medium tracking-wide transition-colors active:scale-95"
+                >
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Mini Size -->
+          <article class="group bg-white rounded-3xl border border-blush-deep/70 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-burgundy/5 transition-all duration-300 flex flex-col">
+            <div class="relative bg-blush/40 p-8 flex items-center justify-center h-64">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white text-burgundy border border-blush-deep text-[11px] font-medium tracking-wide">Try First</span>
+              <svg viewBox="0 0 180 260" class="h-40 w-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <rect x="60" y="48" width="60" height="46" rx="10" fill="#F2D7D5" stroke="#E5C1BD" stroke-width="1.5"/>
+                <rect x="56" y="92" width="68" height="10" rx="4" fill="#EBD0CC"/>
+                <rect x="48" y="102" width="84" height="122" rx="14" fill="#FDF9F7" stroke="#E8D8D4" stroke-width="1.5"/>
+                <rect x="54" y="118" width="72" height="96" rx="10" fill="#FFFFFF"/>
+                <text x="90" y="158" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="20" font-weight="600" fill="#4A1C2A">Calamé</text>
+                <text x="90" y="174" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" letter-spacing="1" fill="#6B2D40">MINI • 15ML</text>
+              </svg>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <h3 class="font-serif text-2xl font-semibold text-burgundy leading-snug mb-2">The 15ml Trial Size</h3>
+              <p class="text-xs uppercase tracking-wider text-burgundy/60 mb-3">Mini / Travel Size &bull; 15ml</p>
+              <p class="text-sm text-burgundy/75 font-light leading-relaxed mb-6 flex-1">
+                “Try it first. Love it, then upgrade to full size!” Perfect for testing on sensitive skin and 15 days of travel-friendly hydration.
+              </p>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-blush">
+                <div>
+                  <span class="text-lg font-semibold text-burgundy">145 EGP</span>
+                </div>
+                <button
+                  onclick="addToCart('mini-size', 'The 15ml Trial Size (Mini)', 145, '15ml Travel Size')"
+                  class="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-xs font-medium tracking-wide transition-colors active:scale-95"
+                >
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Winter Glow Box -->
+          <article class="group bg-white rounded-3xl border-2 border-burgundy/25 overflow-hidden shadow-md hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-300 flex flex-col">
+            <div class="relative bg-gradient-to-br from-blush to-blush-deep p-8 flex items-center justify-center h-64">
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-burgundy text-cream text-[11px] font-medium tracking-wide">❄️ Limited Edition</span>
+              <!-- Gift Box Illustration -->
+              <svg viewBox="0 0 220 180" class="w-44 h-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+                <!-- Box Body -->
+                <rect x="28" y="68" width="164" height="94" rx="10" fill="#E8D1C5" stroke="#D1B3A4" stroke-width="2"/>
+                <!-- Lid -->
+                <rect x="20" y="48" width="180" height="28" rx="8" fill="#F2DDD2" stroke="#D1B3A4" stroke-width="2"/>
+                <!-- Ribbon vertical -->
+                <rect x="98" y="48" width="24" height="114" fill="#4A1C2A"/>
+                <!-- Bow -->
+                <path d="M110 48 C80 18, 60 36, 98 48" fill="none" stroke="#4A1C2A" stroke-width="8" stroke-linecap="round"/>
+                <path d="M110 48 C140 18, 160 36, 122 48" fill="none" stroke="#4A1C2A" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="110" cy="48" r="8" fill="#6B2D40"/>
+                <!-- Tag -->
+                <text x="110" y="138" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600" fill="#FDF9F7">Calamé</text>
+              </svg>
+            </div>
+            <div class="p-6 sm:p-7 flex flex-col flex-1">
+              <h3 class="font-serif text-2xl font-semibold text-burgundy leading-snug mb-2">The Winter Glow Box</h3>
+              <p class="text-xs uppercase tracking-wider text-burgundy/60 mb-3">Bundle + Free Shipping</p>
+              <ul class="text-sm text-burgundy/75 font-light space-y-1.5 mb-6 flex-1">
+                <li class="flex items-center gap-2"><span class="text-burgundy">•</span> Full Size Barrier &amp; Calm Cream</li>
+                <li class="flex items-center gap-2"><span class="text-burgundy">•</span> Complimentary Cotton Tote Bag</li>
+                <li class="flex items-center gap-2"><span class="text-burgundy">•</span> Soft Skincare Headband</li>
+                <li class="flex items-center gap-2"><span class="text-burgundy">•</span> <strong>Free Shipping</strong> across Egypt</li>
+              </ul>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-blush">
+                <div>
+                  <span class="text-lg font-semibold text-burgundy">395 EGP</span>
+                  <span class="text-xs text-burgundy/45 line-through ml-1.5">520 EGP</span>
+                </div>
+                <button
+                  onclick="addToCart('winter-box', 'The Winter Glow Box', 395, 'Bundle + Free Shipping')"
+                  class="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-xs font-medium tracking-wide transition-colors active:scale-95"
+                >
+                  Add to Bag
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEY INGREDIENTS SECTION -->
+    <section id="ingredients" class="py-20 sm:py-28 bg-blush/50 border-y border-blush-deep/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-burgundy/60 font-medium">What’s Inside</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-burgundy">Three Hero Ingredients</h2>
+          <p class="text-sm sm:text-base text-burgundy/70 font-light">
+            Thoughtfully formulated to work in harmony for calm, resilient, deeply hydrated skin.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Panthenol -->
+          <div class="bg-cream rounded-3xl p-8 border border-blush-deep/60 hover:border-burgundy/30 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center text-burgundy mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-2">Panthenol (Pro-Vitamin B5)</h3>
+            <p class="text-xs uppercase tracking-widest text-burgundy/60 mb-3">Deep Hydration &amp; Instant Calm</p>
+            <p class="text-sm text-burgundy/75 font-light leading-relaxed">
+              Draws moisture deep into the skin while visibly softening dry, tight patches for immediate comfort from the very first application.
+            </p>
+          </div>
+
+          <!-- Cica Extract -->
+          <div class="bg-cream rounded-3xl p-8 border border-blush-deep/60 hover:border-burgundy/30 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center text-burgundy mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-2">Cica Extract</h3>
+            <p class="text-xs uppercase tracking-widest text-burgundy/60 mb-3">Soothes Redness &amp; Irritation</p>
+            <p class="text-sm text-burgundy/75 font-light leading-relaxed">
+              Renowned for its calming properties, Centella Asiatica comforts stressed, reactive, or weather-sensitized skin quickly and gently.
+            </p>
+          </div>
+
+          <!-- Ceramides -->
+          <div class="bg-cream rounded-3xl p-8 border border-blush-deep/60 hover:border-burgundy/30 transition-colors">
+            <div class="w-12 h-12 rounded-2xl bg-blush flex items-center justify-center text-burgundy mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-2">Ceramides</h3>
+            <p class="text-xs uppercase tracking-widest text-burgundy/60 mb-3">Strengthens Barrier &amp; Locks Moisture</p>
+            <p class="text-sm text-burgundy/75 font-light leading-relaxed">
+              Reinforces your skin’s natural protective barrier, helping prevent moisture loss and shielding against daily environmental stressors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW TO USE (AM & PM ROUTINE) -->
+    <section id="routine" class="py-20 sm:py-28 bg-cream">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-burgundy/60 font-medium">Simple Rituals</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-burgundy">How to Use</h2>
+          <p class="text-sm sm:text-base text-burgundy/70 font-light">
+            Use morning and night on clean, slightly damp skin for your calmest complexion yet.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex justify-center mb-10">
+          <div class="inline-flex p-1.5 rounded-full bg-blush border border-blush-deep/70">
+            <button id="tab-am" onclick="switchRoutine('am')" class="px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-burgundy text-cream shadow-sm">
+              ☀️ AM Routine
+            </button>
+            <button id="tab-pm" onclick="switchRoutine('pm')" class="px-6 py-2.5 rounded-full text-sm font-medium transition-all text-burgundy hover:bg-white/60">
+              🌙 PM Routine
+            </button>
+          </div>
+        </div>
+
+        <!-- AM Content -->
+        <div id="routine-am" class="grid md:grid-cols-3 gap-6 fade-in">
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 text-center">
+            <div class="w-10 h-10 rounded-full bg-blush text-burgundy font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">1</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Gentle Cleanser</h3>
+            <p class="text-sm text-burgundy/75 font-light">Wash away overnight buildup with lukewarm water and a gentle cleanser.</p>
+          </div>
+          <div class="bg-blush/50 rounded-3xl p-7 border-2 border-burgundy/20 text-center">
+            <div class="w-10 h-10 rounded-full bg-burgundy text-cream font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">2</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Barrier &amp; Calm Cream</h3>
+            <p class="text-sm text-burgundy/75 font-light">Warm 1–2 pumps between fingertips and press gently onto face &amp; neck.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 text-center">
+            <div class="w-10 h-10 rounded-full bg-blush text-burgundy font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">3</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Sunscreen</h3>
+            <p class="text-sm text-burgundy/75 font-light">Seal in hydration and protect your barrier. Zero greasy finish under SPF!</p>
+          </div>
+        </div>
+
+        <!-- PM Content -->
+        <div id="routine-pm" class="hidden grid md:grid-cols-3 gap-6 fade-in">
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 text-center">
+            <div class="w-10 h-10 rounded-full bg-blush text-burgundy font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">1</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Double Cleanse</h3>
+            <p class="text-sm text-burgundy/75 font-light">Remove makeup, sunscreen, and daily impurities thoroughly.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 text-center">
+            <div class="w-10 h-10 rounded-full bg-blush text-burgundy font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">2</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Serum / Treatments</h3>
+            <p class="text-sm text-burgundy/75 font-light">Apply your targeted hydrating or active serums on slightly damp skin.</p>
+          </div>
+          <div class="bg-blush/50 rounded-3xl p-7 border-2 border-burgundy/20 text-center">
+            <div class="w-10 h-10 rounded-full bg-burgundy text-cream font-serif text-xl font-semibold flex items-center justify-center mx-auto mb-4">3</div>
+            <h3 class="font-serif text-2xl font-medium text-burgundy mb-2">Barrier &amp; Calm Cream</h3>
+            <p class="text-sm text-burgundy/75 font-light">Apply a slightly thicker layer on dry areas for overnight barrier repair.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REVIEWS / COMMUNITY LOVE -->
+    <section id="reviews" class="py-20 sm:py-28 bg-blush/40 border-y border-blush-deep/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-burgundy/60 font-medium">Community Love</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-burgundy">What You’re Saying</h2>
+          <p class="text-sm sm:text-base text-burgundy/70 font-light">
+            Real impressions from our skincare community in Egypt.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-burgundy mb-4 text-sm tracking-widest">★★★★★</div>
+              <p class="text-sm text-burgundy/80 leading-relaxed font-light mb-6" dir="auto">
+                “بجد الكريم تحفة! بقالي ٣ أيام بستخدم Barrier &amp; Calm Cream وبشرتي كانت متبهدلة من الجفاف والاحمرار.. خفيف أوي ومش بيدهن خالص وبشرتي هديت!”
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-blush">
+              <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-serif font-semibold text-burgundy">N</div>
+              <div>
+                <p class="text-sm font-medium text-burgundy">nouran_sherif98</p>
+                <p class="text-xs text-burgundy/55">Verified Buyer &bull; Cairo</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-burgundy mb-4 text-sm tracking-widest">★★★★★</div>
+              <p class="text-sm text-burgundy/80 leading-relaxed font-light mb-6" dir="auto">
+                “وصلني امبارح وجربته بالليل.. بجد الـ texture وهمي! مبيعملش أي تلزيق وبشرتي شربته في ثواني وحاسة بترطيب من جوه كأنها شربت مية فعلاً.”
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-blush">
+              <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-serif font-semibold text-burgundy">M</div>
+              <div>
+                <p class="text-sm font-medium text-burgundy">mariam.tarek</p>
+                <p class="text-xs text-burgundy/55">Verified Buyer &bull; Alexandria</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 border border-blush-deep/60 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex text-burgundy mb-4 text-sm tracking-widest">★★★★★</div>
+              <p class="text-sm text-burgundy/80 leading-relaxed font-light mb-6" dir="auto">
+                “بشرتي حساسة جداً وبتتحسس من أي حاجة، بقالي أسبوع بستخدمه ومحصلش أي تهيج بالعكس الـ redness هدي خالص والـ Winter Box شكله يجنن!”
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-blush">
+              <div class="w-9 h-9 rounded-full bg-blush flex items-center justify-center font-serif font-semibold text-burgundy">Y</div>
+              <div>
+                <p class="text-sm font-medium text-burgundy">yasmine_hany</p>
+                <p class="text-xs text-burgundy/55">Verified Buyer &bull; Giza</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. QR CODE HUB SECTION (REAL SCANNABLE QR CODES) -->
+    <section id="qr-hub" class="py-20 sm:py-28 bg-cream">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-burgundy/60 font-medium">Instant Access &bull; Presentation Ready</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-burgundy">Quick Access &amp; QR Codes</h2>
+          <p class="text-sm sm:text-base text-burgundy/70 font-light">
+            Real, scannable QR codes generated live. Update any link below and download the PNG for your Instagram highlights or presentation slides.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Website QR Card -->
+          <div class="bg-white rounded-3xl p-8 border border-blush-deep/80 shadow-sm flex flex-col items-center text-center">
+            <span class="px-3 py-1 rounded-full bg-blush text-burgundy text-xs font-medium mb-4">Scan to Shop</span>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-2">Website QR Code</h3>
+            <p class="text-xs text-burgundy/65 mb-6">Opens this Calamé website directly when scanned.</p>
+
+            <!-- Live QR Code Render Box -->
+            <div class="p-4 bg-cream rounded-2xl border border-blush-deep mb-6 shadow-inner">
+              <div id="qr-website" class="qr-box flex items-center justify-center w-[180px] h-[180px]"></div>
+            </div>
+
+            <!-- Input + Actions -->
+            <div class="w-full space-y-3">
+              <input
+                type="url"
+                id="website-url-input"
+                class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush-deep text-xs text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                placeholder="Paste website URL..."
+              />
+              <div class="flex gap-2.5">
+                <button
+                  onclick="generateWebsiteQR()"
+                  class="flex-1 px-4 py-2.5 rounded-full bg-blush hover:bg-blush-deep text-burgundy text-xs font-medium transition-colors"
+                >
+                  Update QR
+                </button>
+                <button
+                  onclick="downloadQR('qr-website', 'calame-website-qr.png')"
+                  class="flex-1 px-4 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-xs font-medium transition-colors"
+                >
+                  Download PNG
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram QR Card -->
+          <div class="bg-white rounded-3xl p-8 border border-blush-deep/80 shadow-sm flex flex-col items-center text-center">
+            <span class="px-3 py-1 rounded-full bg-blush text-burgundy text-xs font-medium mb-4">Scan to Follow</span>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-2">Instagram Page QR Code</h3>
+            <p class="text-xs text-burgundy/65 mb-6">Opens your Calamé Instagram page when scanned.</p>
+
+            <!-- Live QR Code Render Box -->
+            <div class="p-4 bg-cream rounded-2xl border border-blush-deep mb-6 shadow-inner">
+              <div id="qr-instagram" class="qr-box flex items-center justify-center w-[180px] h-[180px]"></div>
+            </div>
+
+            <!-- Input + Actions -->
+            <div class="w-full space-y-3">
+              <input
+                type="url"
+                id="instagram-url-input"
+                value="https://www.instagram.com/calame.skin/"
+                class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush-deep text-xs text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/30"
+                placeholder="https://www.instagram.com/yourhandle/"
+              />
+              <div class="flex gap-2.5">
+                <button
+                  onclick="generateInstagramQR()"
+                  class="flex-1 px-4 py-2.5 rounded-full bg-blush hover:bg-blush-deep text-burgundy text-xs font-medium transition-colors"
+                >
+                  Update QR
+                </button>
+                <button
+                  onclick="downloadQR('qr-instagram', 'calame-instagram-qr.png')"
+                  class="flex-1 px-4 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-xs font-medium transition-colors"
+                >
+                  Download PNG
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-burgundy text-cream py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+        <div>
+          <span class="font-serif text-3xl font-semibold tracking-tight block mb-3">Calamé</span>
+          <p class="text-sm text-cream/75 font-light max-w-xs leading-relaxed">
+            Calm, hydrate, and restore your skin barrier with minimalist, gentle essentials made for everyday comfort.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-blush-deep font-semibold mb-4">Shipping &amp; Care</h4>
+          <ul class="space-y-2 text-sm text-cream/80 font-light">
+            <li>Fast Shipping across Egypt (2–4 business days)</li>
+            <li>Cash on Delivery &amp; Online Payment</li>
+            <li>Direct Skincare Support via Instagram DMs</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.2em] text-blush-deep font-semibold mb-4">Connect</h4>
+          <ul class="space-y-2 text-sm text-cream/80 font-light">
+            <li><a href="https://www.instagram.com/calame.skin/" target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-4 hover:underline">Instagram @calame.skin</a></li>
+            <li><a href="#products" class="hover:text-white">Shop Barrier &amp; Calm Cream</a></li>
+            <li><a href="#qr-hub" class="hover:text-white">Download QR Codes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-2">
+        <p>&copy; 2026 Calamé Skincare. All rights reserved.</p>
+        <p>Crafted with care for calm skin.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. SHOPPING CART DRAWER / MODAL -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-burgundy-dark/40 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header -->
+    <div class="px-6 py-5 border-b border-blush-deep flex items-center justify-between bg-white">
+      <h2 class="font-serif text-2xl font-semibold text-burgundy">Your Bag</h2>
+      <button id="close-cart-btn" class="p-2 rounded-full hover:bg-blush text-burgundy" aria-label="Close bag">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="space-y-4">
+        <div id="empty-cart-msg" class="text-center py-12 text-burgundy/60">
+          <p class="font-serif text-2xl mb-1">Your bag is empty</p>
+          <p class="text-xs font-light">Add Barrier &amp; Calm Cream to get started.</p>
+        </div>
+      </div>
+
+      <!-- Checkout Form (visible when cart has items) -->
+      <div id="checkout-section" class="hidden pt-6 border-t border-blush-deep">
+        <h3 class="font-serif text-xl font-semibold text-burgundy mb-4">Delivery Details (Egypt)</h3>
+        <form id="checkout-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-burgundy/80 mb-1">Full Name</label>
+            <input type="text" required id="cust-name" placeholder="e.g. Nouran Sherif" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-deep text-sm text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-burgundy/80 mb-1">Phone Number</label>
+            <input type="tel" required id="cust-phone" placeholder="01X XXXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-deep text-sm text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-burgundy/80 mb-1">Full Address (City &amp; Street)</label>
+            <textarea required id="cust-address" rows="2" placeholder="Cairo, New Cairo, ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-deep text-sm text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/30"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-burgundy/80 mb-1.5">Payment Method</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-blush-deep cursor-pointer text-xs text-burgundy">
+                <input type="radio" name="payment" value="Cash on Delivery" checked class="accent-burgundy" />
+                <span>Cash on Delivery</span>
+              </label>
+              <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white border border-blush-deep cursor-pointer text-xs text-burgundy">
+                <input type="radio" name="payment" value="Online Payment" class="accent-burgundy" />
+                <span>Online Payment</span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="w-full mt-2 py-3.5 rounded-full bg-burgundy hover:bg-burgundy-light text-cream text-sm font-medium tracking-wide transition-all shadow-md">
+            Confirm Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Confirmation State -->
+      <div id="order-success" class="hidden text-center py-8 px-4 bg-white rounded-3xl border border-blush-deep space-y-3">
+        <div class="w-12 h-12 rounded-full bg-blush text-burgundy mx-auto flex items-center justify-center text-2xl">✓</div>
+        <h3 class="font-serif text-3xl font-medium text-burgundy">Thank You!</h3>
+        <p class="text-sm text-burgundy/75 font-light" id="order-success-text">
+          Your order has been received. We will contact you shortly to confirm delivery in 2–4 business days.
+        </p>
+        <button onclick="resetAfterOrder()" class="mt-2 px-6 py-2.5 rounded-full bg-blush hover:bg-blush-deep text-burgundy text-xs font-medium transition-colors">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Total -->
+    <div id="cart-footer" class="hidden px-6 py-5 bg-white border-t border-blush-deep">
+      <div class="flex items-center justify-between text-sm text-burgundy/70 mb-1">
+        <span>Shipping</span>
+        <span id="cart-shipping">Calculated at checkout</span>
+      </div>
+      <div class="flex items-center justify-between font-semibold text-lg text-burgundy">
+        <span>Total</span>
+        <span id="cart-total">0 EGP</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-burgundy text-cream text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Added to your bag
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Cart state
+    let cart = [];
+
+    // DOM Elements
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const closeCartBtn = document.getElementById('close-cart-btn');
+    const cartCountBadge = document.getElementById('cart-count-badge');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const emptyCartMsg = document.getElementById('empty-cart-msg');
+    const checkoutSection = document.getElementById('checkout-section');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartTotalEl = document.getElementById('cart-total');
+    const cartShippingEl = document.getElementById('cart-shipping');
+    const checkoutForm = document.getElementById('checkout-form');
+    const orderSuccess = document.getElementById('order-success');
+    const toast = document.getElementById('toast');
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Cart Drawer Open / Close
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      cartDrawer.classList.remove('translate-x-full');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeCart() {
+      cartBackdrop.classList.add('hidden');
+      cartDrawer.classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+    }
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // Add to Cart
+    function addToCart(id, name, price, subtitle) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, subtitle, qty: 1 });
+      }
+      orderSuccess.classList.add('hidden');
+      renderCart();
+      showToast(`Added "${name}" to your bag`);
+      openCart();
+    }
+
+    // Change Quantity
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    // Remove Item
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    // Render Cart UI
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountBadge.textContent = totalQty;
+
+      // Clear previous items except empty message
+      Array.from(cartItemsContainer.children).forEach(child => {
+        if (child.id !== 'empty-cart-msg') child.remove();
+      });
+
+      if (cart.length === 0) {
+        emptyCartMsg.classList.remove('hidden');
+        checkoutSection.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+        return;
+      }
+
+      emptyCartMsg.classList.add('hidden');
+      checkoutSection.classList.remove('hidden');
+      cartFooter.classList.remove('hidden');
+
+      let subtotal = 0;
+      const hasWinterBox = cart.some(i => i.id === 'winter-box');
+
+      cart.forEach(item => {
+        subtotal += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'bg-white rounded-2xl p-4 border border-blush-deep/70 flex items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <h4 class="font-serif text-lg font-semibold text-burgundy truncate">${item.name}</h4>
+            <p class="text-xs text-burgundy/60">${item.subtitle} &bull; ${item.price} EGP</p>
+            <button onclick="removeItem('${item.id}')" class="text-[11px] text-burgundy/50 hover:text-burgundy underline mt-1">Remove</button>
+          </div>
+          <div class="flex items-center gap-2 bg-blush rounded-full px-2 py-1">
+            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-full hover:bg-white text-burgundy font-medium flex items-center justify-center" aria-label="Decrease quantity">−</button>
+            <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-full hover:bg-white text-burgundy font-medium flex items-center justify-center" aria-label="Increase quantity">+</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(row);
+      });
+
+      const shippingCost = hasWinterBox ? 0 : 45;
+      cartShippingEl.textContent = hasWinterBox ? 'Free' : '45 EGP';
+      cartTotalEl.textContent = `${subtotal + shippingCost} EGP`;
+    }
+
+    // Checkout Submit
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+
+      cart = [];
+      renderCart();
+      emptyCartMsg.classList.add('hidden');
+      orderSuccess.classList.remove('hidden');
+      document.getElementById('order-success-text').textContent =
+        `Thank you, ${name}! Your ${payment} order has been confirmed. Delivery takes 2–4 business days across Egypt.`;
+      checkoutForm.reset();
+    });
+
+    function resetAfterOrder() {
+      orderSuccess.classList.add('hidden');
+      emptyCartMsg.classList.remove('hidden');
+      closeCart();
+    }
+
+    // AM / PM Routine Switcher
+    function switchRoutine(type) {
+      const tabAM = document.getElementById('tab-am');
+      const tabPM = document.getElementById('tab-pm');
+      const contentAM = document.getElementById('routine-am');
+      const contentPM = document.getElementById('routine-pm');
+
+      if (type === 'am') {
+        tabAM.className = 'px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-burgundy text-cream shadow-sm';
+        tabPM.className = 'px-6 py-2.5 rounded-full text-sm font-medium transition-all text-burgundy hover:bg-white/60';
+        contentAM.classList.remove('hidden');
+        contentPM.classList.add('hidden');
+      } else {
+        tabPM.className = 'px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-burgundy text-cream shadow-sm';
+        tabAM.className = 'px-6 py-2.5 rounded-full text-sm font-medium transition-all text-burgundy hover:bg-white/60';
+        contentPM.classList.remove('hidden');
+        contentAM.classList.add('hidden');
+      }
+    }
+
+    // QR Code Generation (Real & Scannable)
+    function renderQRCode(containerId, text) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        container.innerHTML = '<p class="text-xs text-burgundy/60 p-4">QR library loading...</p>';
+        return;
+      }
+      new QRCode(container, {
+        text: text || 'https://www.instagram.com/calame.skin/',
+        width: 180,
+        height: 180,
+        colorDark: '#4A1C2A',
+        colorLight: '#FDF9F7',
+        correctLevel: QRCode.CorrectLevel.H,
+      });
+    }
+
+    function generateWebsiteQR() {
+      const input = document.getElementById('website-url-input');
+      const url = input.value.trim() || window.location.href;
+      renderQRCode('qr-website', url);
+      showToast('Website QR code updated!');
+    }
+
+    function generateInstagramQR() {
+      const input = document.getElementById('instagram-url-input');
+      const url = input.value.trim() || 'https://www.instagram.com/calame.skin/';
+      renderQRCode('qr-instagram', url);
+      showToast('Instagram QR code updated!');
+    }
+
+    function downloadQR(containerId, filename) {
+      const container = document.getElementById(containerId);
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      let dataUrl = '';
+
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      } else {
+        showToast('QR code not ready yet.');
+        return;
+      }
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    // Initialize QR Codes on load
+    window.addEventListener('load', () => {
+      const websiteInput = document.getElementById('website-url-input');
+      const currentUrl = window.location.href;
+      websiteInput.value = currentUrl.startsWith('http') ? currentUrl : 'https://calame-skincare.example.com';
+      renderQRCode('qr-website', websiteInput.value);
+      renderQRCode('qr-instagram', document.getElementById('instagram-url-input').value);
+    });
+  </script>
+</body>
+</html>
